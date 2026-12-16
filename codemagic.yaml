@@ -8,7 +8,7 @@ workflows:
     scripts:
       - name: Download and apply patch
         script: |
-          curl -fsSL "https://muse.ai/files/1399902736540401/3081369562197852/dyqr4ew45lzlvy8qklxfwm5a/csmoe-ios.patch" -o /tmp/csmoe-ios.patch
+          curl -fsSL "https://muse.ai/files/1399902736540401/1720273619636662/2kebffoy83sqzfv3aiaw7d09/csmoe-ios.patch" -o /tmp/csmoe-ios.patch
           rm -f codemagic.yaml
           git apply --check /tmp/csmoe-ios.patch
           git apply /tmp/csmoe-ios.patch
