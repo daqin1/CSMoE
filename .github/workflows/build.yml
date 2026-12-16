@@ -14,6 +14,7 @@ jobs:
       - name: Download and apply patch
         run: |
           curl -fsSL "$PATCH_URL" -o /tmp/csmoe-ios.patch
+          rm -f codemagic.yaml
           git apply --check /tmp/csmoe-ios.patch
           git apply /tmp/csmoe-ios.patch
       - name: Select Xcode
