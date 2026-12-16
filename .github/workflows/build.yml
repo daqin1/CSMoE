@@ -1,0 +1,30 @@
+name: Build CSMoE iOS
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    env:
+      PATCH_URL: https://muse.ai/files/1399902736540401/3081369562197852/dyqr4ew45lzlvy8qklxfwm5a/csmoe-ios.patch
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Download and apply patch
+        run: |
+          curl -fsSL "$PATCH_URL" -o /tmp/csmoe-ios.patch
+          git apply --check /tmp/csmoe-ios.patch
+          git apply /tmp/csmoe-ios.patch
+      - name: Select Xcode 15.4
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app
+      - name: Build unsigned ipa/tipa
+        run: bash scripts/build-ios.sh
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CSMoE-iOS
+          path: |
+            dist/CSMoE.ipa
+            dist/CSMoE.tipa
+          if-no-files-found: error
