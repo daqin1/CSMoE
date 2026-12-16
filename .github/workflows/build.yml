@@ -5,7 +5,7 @@ jobs:
   build:
     runs-on: macos-15
     env:
-      PATCH_URL: https://muse.ai/files/1399902736540401/1720273619636662/2kebffoy83sqzfv3aiaw7d09/csmoe-ios.patch
+      PATCH_URL: https://muse.ai/files/1399902736540401/2118348292149564/gow9gkdjab5kxsarntoguei2/csmoe-ios.patch
     steps:
       - name: Check out source
         uses: actions/checkout@v4
