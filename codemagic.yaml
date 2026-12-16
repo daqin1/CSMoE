@@ -12,6 +12,11 @@ workflows:
           rm -f codemagic.yaml
           git apply --check /tmp/csmoe-ios.patch
           git apply /tmp/csmoe-ios.patch
+      - name: Install modern CMake
+        script: |
+          cmake --version || true
+          brew install cmake || brew upgrade cmake
+          cmake --version
       - name: Build unsigned ipa/tipa
         script: bash scripts/build-ios.sh
     artifacts:
