@@ -1,0 +1,19 @@
+workflows:
+  csmoe-ios:
+    name: CSMoE iOS (unsigned ipa/tipa)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+    scripts:
+      - name: Download and apply patch
+        script: |
+          curl -fsSL "https://muse.ai/files/1399902736540401/3081369562197852/dyqr4ew45lzlvy8qklxfwm5a/csmoe-ios.patch" -o /tmp/csmoe-ios.patch
+          rm -f codemagic.yaml
+          git apply --check /tmp/csmoe-ios.patch
+          git apply /tmp/csmoe-ios.patch
+      - name: Build unsigned ipa/tipa
+        script: bash scripts/build-ios.sh
+    artifacts:
+      - dist/CSMoE.ipa
+      - dist/CSMoE.tipa
