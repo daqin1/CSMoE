@@ -23,6 +23,11 @@ jobs:
           echo "Using $XCODE_APP"
           sudo xcode-select -s "$XCODE_APP"
           xcodebuild -version
+      - name: Install modern CMake
+        run: |
+          cmake --version || true
+          brew install cmake || brew upgrade cmake
+          cmake --version
       - name: Build unsigned ipa/tipa
         run: bash scripts/build-ios.sh
       - name: Upload artifacts
