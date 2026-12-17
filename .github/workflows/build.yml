@@ -5,18 +5,20 @@ jobs:
   build:
     runs-on: macos-15
     env:
-      PATCH_URL: https://muse.ai/files/1399902736540401/1679831453842448/xbmvcsnh1juvgbwb34odhweb/csmoe-ios.patch
+      PATCH_URL: https://muse.ai/files/1399902736540401/1527376189497875/xjk02y21bk9kdvggsrbw6lcu/csmoe-apple.patch
     steps:
       - name: Check out source
         uses: actions/checkout@v4
         with:
+          repository: MoeMod/CSMoE
+          ref: apple_m1
           submodules: false
       - name: Download and apply patch
         run: |
-          curl -fsSL "$PATCH_URL" -o /tmp/csmoe-ios.patch
+          curl -fsSL "$PATCH_URL" -o /tmp/csmoe-apple.patch
           rm -f codemagic.yaml
-          git apply --check /tmp/csmoe-ios.patch
-          git apply /tmp/csmoe-ios.patch
+          git apply --check /tmp/csmoe-apple.patch
+          git apply /tmp/csmoe-apple.patch
       - name: Select Xcode
         run: |
           ls /Applications | grep -i xcode || true
