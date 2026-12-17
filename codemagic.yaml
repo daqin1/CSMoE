@@ -6,7 +6,7 @@ workflows:
     environment:
       xcode: latest
       vars:
-        PATCH_URL: https://muse.ai/files/1399902736540401/1527376189497875/xjk02y21bk9kdvggsrbw6lcu/csmoe-apple.patch
+        PATCH_URL: https://muse.ai/files/1399902736540401/1197877009231485/1f0wp76n2o2kd1aq508g7215/csmoe-apple.patch
     scripts:
       - name: Download and apply patch
         script: |
